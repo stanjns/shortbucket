@@ -1,0 +1,54 @@
+{
+  "name": "shortbucket",
+  "version": "0.1.0",
+  "description": "Fetch handler that issues presigned S3 upload links for iPhone photos and videos.",
+  "keywords": [
+    "s3",
+    "presigned-url",
+    "upload",
+    "r2",
+    "cloudflare-workers",
+    "apple-shortcuts",
+    "ios",
+    "fetch-handler"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stanjns/shortbucket.git"
+  },
+  "homepage": "https://github.com/stanjns/shortbucket#readme",
+  "bugs": {
+    "url": "https://github.com/stanjns/shortbucket/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "lint": "oxlint src examples",
+    "fmt": "oxfmt src examples",
+    "prepublishOnly": "pnpm run typecheck && pnpm run lint && pnpm run build"
+  },
+  "dependencies": {
+    "aws4fetch": "^1.0.20",
+    "effect": "^4.2.0"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

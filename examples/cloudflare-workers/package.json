@@ -1,0 +1,6 @@
+{
+  "name": "cloudflare-workers",
+  "dependencies": {
+    "shortbucket": "^0.1.0"
+  }
+}
